@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#270923">
+<title>Housewarming Invitation – Misq Mansion</title>
+<meta name="description" content="You're warmly invited to celebrate the Housewarming of Misq Mansion. Join us on 09 December 2026 at 6:00 PM.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Housewarming Invitation – Misq Mansion">
+<meta property="og:description" content="You're warmly invited to celebrate the Housewarming of Misq Mansion. Join us on 09 December 2026 at 6:00 PM.">
+<meta property="og:image" content="assets/unlocked-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/opening.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=9">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<audio id="music" src="assets/housewarming.mp3" preload="none" loop></audio>
+<button class="music-toggle" id="musicToggle" type="button" aria-label="Mute background music" title="Mute music"><span aria-hidden="true">♫</span><i>Music on</i></button>
+<main>
+<section class="page opening" id="opening" aria-label="Invitation opening">
+<button class="art-button" id="begin" aria-label="Touch to open the invitation">
+<img src="assets/opening.png" alt="Housewarming invitation emblem with a touch prompt">
+<span class="tap-pulse" aria-hidden="true">Tap to begin</span>
+</button>
+<div class="scroll-cue">A celebration begins with a touch <b>↓</b></div>
+</section>
+<section class="page cover" id="cover" aria-label="Housewarming cover">
+<div class="cover-stack">
+<img class="cover-art locked-art" id="lockedArt" src="assets/locked-cover.png" alt="Housewarming invitation cover with a golden lock">
+<img class="cover-art unlocked-art" id="unlockedArt" src="assets/unlocked-cover.png" alt="Housewarming invitation cover with the house revealed">
+<div class="unlock-flare" id="unlockFlare" aria-hidden="true"></div>
+</div>
+</section>
+<section class="page content-page" id="welcome" aria-label="Invitation message">
+<img class="full-art" src="assets/invitation.png" alt="You are cordially invited to join us for the Housewarming of our new home. Your presence and blessings will make this special occasion even more meaningful for us.">
+</section>
+<section class="page content-page" id="blessing" aria-label="House blessing">
+<img class="full-art" src="assets/blessing.png" alt="Arabic house blessing and the words: O Allah, put barakah, mercy and happiness in our home.">
+</section>
+<section class="page content-page countdown-page" id="countdown" aria-label="Event countdown">
+<div class="countdown-art" style="position:relative;width:min(96vw,1000px);margin:auto">
+<img class="full-art" src="assets/countdown.png" alt="Ornate event countdown design with four golden circles" style="display:block;width:100%;height:auto;max-height:calc(100svh - 62px);object-fit:contain">
+<div class="count-grid" aria-label="Time until the event" style="position:absolute;top:43%;left:0;width:100%;height:0;transform:none;pointer-events:none">
+<div class="count-cell" style="position:absolute;top:0;left:calc(7% + 2.5cm);width:18%;transform:translate(-50%,-50%)"><strong data-unit="days">—</strong><span>Days</span></div>
+<div class="count-cell" style="position:absolute;top:0;left:calc(36.3% + 0.4cm);width:18%;transform:translate(-50%,-50%)"><strong data-unit="hours">—</strong><span>Hours</span></div>
+<div class="count-cell" style="position:absolute;top:0;left:calc(65.1% - 1.2cm);width:18%;transform:translate(-50%,-50%)"><strong data-unit="minutes">—</strong><span>Minutes</span></div>
+<div class="count-cell" style="position:absolute;top:0;left:calc(93.4% - 2.5cm);width:18%;transform:translate(-50%,-50%)"><strong data-unit="seconds">—</strong><span>Seconds</span></div>
+</div>
+<p class="begun" id="begun" hidden>The Celebration Has Begun</p>
+</div>
+</section>
+<section class="page content-page venue-page" id="venue" aria-label="Venue">
+<img class="full-art" src="assets/venue.png" alt="Venue: Misq Mansion. Tap to open the location.">
+<a class="venue-link" href="https://maps.app.goo.gl/qky9Wgv4Andh7Aap6?g_st=ac" target="_blank" rel="noopener noreferrer" aria-label="Open Misq Mansion in Google Maps"></a>
+</section>
+<section class="page closing" id="closing" aria-label="Closing message">
+<div class="closing-frame">
+<div class="house-mark" aria-hidden="true"><svg viewBox="0 0 100 76"><path d="M8 39 50 7l42 32M20 34v33h60V34M42 67V47h16v20M35 40h8m14 0h8"/><path d="M50 1v9"/></svg></div>
+<p class="eyebrow event-date">09 DECEMBER 2026 · 6:00 PM IST</p>
+<h1 class="closing-title" aria-label="See You There!">See You There!</h1>
+<div class="ornament"><span>✦</span></div>
+<p class="closing-copy" aria-label="With heartfelt gratitude to Allah, we would be honoured by your presence as we celebrate this beautiful new beginning.">With heartfelt gratitude to Allah, we would be honoured by your presence as we celebrate this beautiful new beginning.</p>
+<p class="signature" aria-label="You're Invited to Mishab's Misq Mansion"><span class="calligraphy-line">You're Invited to</span><span class="calligraphy-line">Mishab's Misq Mansion</span></p>
+<p class="blessing-copy" aria-label="May Allah fill our home with endless barakah, peace, love and happiness. Ameen."><span class="blessing-line">May Allah fill our home with endless</span><span class="blessing-line">barakah, peace, love and happiness.</span><span class="blessing-line">Ameen.</span></p>
+<div class="ornament"><span>✦</span></div>
+<p class="fine-script closing-finale">With love, prayers and gratitude.</p>
+<a class="instagram" href="https://www.instagram.com/mollywood__ai?evlk=a2dhdjluZnRuYTJo" target="_blank" rel="noopener noreferrer" aria-label="Visit Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="18" cy="6" r="1"/></svg><span>Follow the celebration</span></a>
+</div>
+</section>
+</main>
+<script src="script.js?v=9"></script>
+</body></html>
