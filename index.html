@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="locked">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,9 +15,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
-<body>
+<body class="locked">
 <div class="ambient" aria-hidden="true"></div>
 <audio id="music" src="assets/housewarming.mp3" preload="none" loop></audio>
 <button class="music-toggle" id="musicToggle" type="button" aria-label="Mute background music" title="Mute music"><span aria-hidden="true">♫</span><i>Music on</i></button>
@@ -43,13 +43,13 @@
 <img class="full-art" src="assets/blessing.png" alt="Arabic house blessing and the words: O Allah, put barakah, mercy and happiness in our home.">
 </section>
 <section class="page content-page countdown-page" id="countdown" aria-label="Event countdown">
-<div class="countdown-art" style="position:relative;width:min(96vw,1000px);margin:auto">
-<img class="full-art" src="assets/countdown.png" alt="Ornate event countdown design with four golden circles" style="display:block;width:100%;height:auto;max-height:calc(100svh - 62px);object-fit:contain">
-<div class="count-grid" aria-label="Time until the event" style="position:absolute;top:43%;left:0;width:100%;height:0;transform:none;pointer-events:none">
-<div class="count-cell" style="position:absolute;top:0;left:calc(7% + 2.5cm);width:18%;transform:translate(-50%,-50%)"><strong data-unit="days">—</strong><span>Days</span></div>
-<div class="count-cell" style="position:absolute;top:0;left:calc(36.3% + 0.4cm);width:18%;transform:translate(-50%,-50%)"><strong data-unit="hours">—</strong><span>Hours</span></div>
-<div class="count-cell" style="position:absolute;top:0;left:calc(65.1% - 1.2cm);width:18%;transform:translate(-50%,-50%)"><strong data-unit="minutes">—</strong><span>Minutes</span></div>
-<div class="count-cell" style="position:absolute;top:0;left:calc(93.4% - 2.5cm);width:18%;transform:translate(-50%,-50%)"><strong data-unit="seconds">—</strong><span>Seconds</span></div>
+<div class="countdown-art">
+<img class="full-art" src="assets/countdown.png" alt="Ornate event countdown design with four golden circles">
+<div class="count-grid" aria-label="Time until the event">
+<div class="scratch-circle"><div class="count-cell"><strong data-unit="days">—</strong><span>Days</span></div><button class="scratch-surface" type="button" aria-label="Scratch to reveal days"><canvas aria-hidden="true"></canvas></button></div>
+<div class="scratch-circle"><div class="count-cell"><strong data-unit="hours">—</strong><span>Hours</span></div><button class="scratch-surface" type="button" aria-label="Scratch to reveal hours"><canvas aria-hidden="true"></canvas></button></div>
+<div class="scratch-circle"><div class="count-cell"><strong data-unit="minutes">—</strong><span>Minutes</span></div><button class="scratch-surface" type="button" aria-label="Scratch to reveal minutes"><canvas aria-hidden="true"></canvas></button></div>
+<div class="scratch-circle"><div class="count-cell"><strong data-unit="seconds">—</strong><span>Seconds</span></div><button class="scratch-surface" type="button" aria-label="Scratch to reveal seconds"><canvas aria-hidden="true"></canvas></button></div>
 </div>
 <p class="begun" id="begun" hidden>The Celebration Has Begun</p>
 </div>
@@ -73,5 +73,5 @@
 </div>
 </section>
 </main>
-<script src="script.js?v=9"></script>
+<script src="script.js?v=16"></script>
 </body></html>
