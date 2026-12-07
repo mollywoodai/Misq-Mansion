@@ -136,12 +136,9 @@ body.locked{height:100svh}
 .content-page .full-art{display:block;width:min(100%,1000px);height:auto;max-width:1000px;max-height:none;margin:0 auto;border-radius:0}
 .countdown-art{position:relative;width:min(100%,1000px);aspect-ratio:1402 / 1122;margin:0 auto}
 .countdown-art>.full-art{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
-.count-grid{position:absolute;top:41.9%;left:0;width:100%;height:0;transform:none;pointer-events:none}
-.count-grid .count-cell{position:absolute;top:0;width:18%;display:flex;flex-direction:column;align-items:center;gap:3px;transform:translate(-50%,-50%)}
-.count-grid .count-cell:nth-child(1){left:21.8%}
-.count-grid .count-cell:nth-child(2){left:40.7%}
-.count-grid .count-cell:nth-child(3){left:59.4%}
-.count-grid .count-cell:nth-child(4){left:77.8%}
+.count-grid{position:absolute;inset:0;width:100%;height:100%;transform:none;pointer-events:none}
+.count-grid>.scratch-circle{top:41.9%;transform:translate(-50%,-50%)}
+.count-grid>.scratch-circle>.count-cell{position:absolute;inset:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transform:none;text-align:center}
 .count-cell strong{font-size:clamp(1.05rem,5vw,2.6rem);line-height:1}
 .count-cell span{font-size:clamp(.48rem,1.6vw,.8rem);letter-spacing:.07em;line-height:1.1}
 .begun{top:59%}
