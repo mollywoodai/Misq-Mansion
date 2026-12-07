@@ -7,8 +7,9 @@ body{margin:0;color:var(--champagne);background:radial-gradient(ellipse at 50% 4
 .page{position:relative;z-index:1;min-height:100svh;min-height:100vh;scroll-snap-align:start;display:grid;place-items:center;overflow:hidden;padding:clamp(18px,4vw,48px) 18px}
 .opening{grid-template-rows:1fr auto}
 .opening{transition:opacity .45s ease,transform .45s ease}
-.opening.leaving{opacity:0;transform:scale(.985);pointer-events:none}
 .opening[hidden]{display:none}
+@keyframes opening-roll-away{0%{opacity:1;transform:perspective(1100px) rotateX(0) translateY(0) scale(1)}100%{opacity:0;transform:perspective(1100px) rotateX(-72deg) translateY(-7vh) scale(.94)}}
+#opening.roll-away{z-index:5;transform-origin:50% 0;backface-visibility:hidden;animation:opening-roll-away .82s cubic-bezier(.72,0,.24,1) forwards}
 .art-button{border:0;background:none;padding:0;position:relative;max-height:84svh;max-width:min(90vw,680px);cursor:pointer;filter:drop-shadow(0 0 20px #eeb64225);animation:breath 4s ease-in-out infinite}
 .art-button img{display:block;max-height:82svh;max-width:100%;width:auto;height:auto;object-fit:contain;border-radius:4px}
 @keyframes breath{50%{filter:drop-shadow(0 0 32px #f9bd4b80)}}
@@ -46,6 +47,16 @@ body{margin:0;color:var(--champagne);background:radial-gradient(ellipse at 50% 4
 .count-grid .count-cell:nth-child(2){left:40.7%}
 .count-grid .count-cell:nth-child(3){left:59.4%}
 .count-grid .count-cell:nth-child(4){left:77.8%}
+.scratch-circle{position:absolute;top:0;width:15.5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden}
+.scratch-circle:nth-child(1){left:21.9%}
+.scratch-circle:nth-child(2){left:40.7%}
+.scratch-circle:nth-child(3){left:59.4%}
+.scratch-circle:nth-child(4){left:78.2%}
+.count-grid .scratch-circle .count-cell{inset:0;left:0}
+.scratch-circle .count-cell{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;gap:5px;transform:none;text-align:center}
+ .scratch-surface{position:absolute;inset:0;z-index:2;width:100%;height:100%;padding:0;border:0;border-radius:50%;overflow:hidden;background:transparent;cursor:crosshair;touch-action:none;pointer-events:auto}
+.scratch-surface canvas{display:block;width:100%;height:100%}
+.scratch-surface.cleared{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s linear .45s}
 .count-cell strong{font-size:clamp(1.15rem,5.3vw,3rem);font-weight:500;line-height:1}
 .count-cell span{font-size:clamp(.52rem,1.55vw,.85rem);letter-spacing:.12em;text-transform:uppercase}
 .begun{position:absolute;top:61%;left:50%;transform:translate(-50%,-50%);padding:8px 15px;background:#26091dd9;border:1px solid #e9b648;color:#ffe6a7;border-radius:30px;font-size:clamp(.7rem,2vw,1rem);white-space:nowrap}
@@ -101,3 +112,45 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff0ae;outline-offset:4p
 @media(prefers-reduced-motion:reduce){
  .closing.sequence-ready .event-date,.closing.sequence-ready .write-word,.closing.sequence-ready .blessing-line,.closing.sequence-ready .closing-finale{opacity:1!important;transform:none!important;text-shadow:none!important}
 }
+
+/* Mobile-first flow and opening lock. */
+html{scroll-snap-type:none;overflow-x:hidden}
+body{overflow-x:hidden}
+html.locked,body.locked{overflow:hidden;overscroll-behavior:none}
+body.locked{height:100svh}
+.page{min-height:0;height:auto;padding:0;overflow:visible;scroll-snap-align:none}
+#opening.page{position:relative;display:block;width:100%;height:100svh;min-height:100svh;margin:0;padding:0;overflow:hidden}
+#opening.page[hidden]{display:none!important;width:0;height:0;min-height:0;margin:0;padding:0;overflow:hidden}
+#opening .art-button{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0}
+#opening .art-button img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;border-radius:0}
+#opening .scroll-cue{display:none}
+#cover.page{display:block;min-height:0;height:auto;margin:0;padding:0 0 clamp(35px,3vw,45px);scroll-margin-block-start:0}
+#cover .cover-stack{display:grid;width:min(100%,1000px);max-width:100%;max-height:none;margin:0 auto;place-items:center}
+#cover .cover-art{width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain;border-radius:0;transition:opacity 1.5s ease,filter 1.5s ease,visibility 0s linear 1.5s}
+#cover .unlocked-art{visibility:hidden;opacity:0;filter:blur(18px)}
+#cover.unlocked .unlocked-art{visibility:visible;opacity:1;filter:blur(0);transition-delay:0s}
+#cover.unlocked .locked-art{opacity:0;filter:blur(18px)}
+.content-page{display:block;width:100%;height:auto;min-height:0;margin:0;padding:0}
+#welcome,#blessing,#countdown{padding-bottom:clamp(35px,3vw,45px)}
+#venue{padding-bottom:0}
+.content-page .full-art{display:block;width:min(100%,1000px);height:auto;max-width:1000px;max-height:none;margin:0 auto;border-radius:0}
+.countdown-art{position:relative;width:min(100%,1000px);aspect-ratio:1402 / 1122;margin:0 auto}
+.countdown-art>.full-art{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
+.count-grid{position:absolute;top:41.9%;left:0;width:100%;height:0;transform:none;pointer-events:none}
+.count-grid .count-cell{position:absolute;top:0;width:18%;display:flex;flex-direction:column;align-items:center;gap:3px;transform:translate(-50%,-50%)}
+.count-grid .count-cell:nth-child(1){left:21.8%}
+.count-grid .count-cell:nth-child(2){left:40.7%}
+.count-grid .count-cell:nth-child(3){left:59.4%}
+.count-grid .count-cell:nth-child(4){left:77.8%}
+.count-cell strong{font-size:clamp(1.05rem,5vw,2.6rem);line-height:1}
+.count-cell span{font-size:clamp(.48rem,1.6vw,.8rem);letter-spacing:.07em;line-height:1.1}
+.begun{top:59%}
+.closing{min-height:100svh;height:auto;overflow:visible}
+@media(max-width:700px){
+ #opening .art-button{animation:breath 4s ease-in-out infinite}
+ .content-page .full-art{width:100%;max-width:100%}
+ .countdown-art{width:100%}
+ .count-cell strong{font-size:clamp(1rem,5vw,1.35rem)}
+ .count-cell span{font-size:clamp(.43rem,1.45vw,.62rem);letter-spacing:.04em}
+}
+@media(prefers-reduced-motion:reduce){#opening.roll-away{animation-duration:.01ms}}
